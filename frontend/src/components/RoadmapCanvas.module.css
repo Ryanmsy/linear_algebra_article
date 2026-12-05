@@ -1,0 +1,18 @@
+.page {
+  position: relative;
+  height: 100vh;
+}
+
+.moduleList {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  background: rgb(255 255 255 / 0.92);
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}

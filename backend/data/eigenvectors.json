@@ -1,0 +1,16 @@
+{
+  "id": "eigenvectors",
+  "title": "Eigenvectors & Eigenvalues",
+  "strang_definition": {
+    "text": "The formula\n\n$$Av = \\lambda v$$\n\nis the bridge between basic matrix math and advanced algorithms like PCA and SVD. We'll skip the manual calculations and focus on what matters.\n\n- **Eigenvector** $v$: a direction the matrix only stretches, never turns. For a covariance matrix, it points in the direction of the data's maximum spread: the optimal *blend* of features rather than any single one.\n- **Eigenvalue** $\\lambda$: a scalar telling us the power of its eigenvector: how much \"information\" (variance) that direction captures. Massive means critical; near zero means noise.",
+    "target_frame": "eigenvectors-strang"
+  },
+  "analogy": {
+    "text": "**Now we taste the pot.** Not just one ingredient: everything mixed together.\n\n- **Eigenvector**: the *direction* of the flavor (Umami, Spicy)\n- **Eigenvalue**: *how* spicy it is",
+    "target_frame": "eigenvectors-analogy"
+  },
+  "application": {
+    "text": "Picture a Spotify library with 60 features and 1 million songs. It's hard to find any meaning at that scale.\n\nEigen-decomposition acts as a filter for the most important information. It might find a hidden axis that combines high Danceability and high Energy, telling us exactly where the most important patterns live, and its eigenvalue tells us how much of the dataset that axis explains.",
+    "target_frame": "eigenvectors-application"
+  }
+}

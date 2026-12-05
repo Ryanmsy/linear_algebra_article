@@ -1,0 +1,16 @@
+{
+  "id": "four-subspaces",
+  "title": "The Four Fundamental Subspaces",
+  "strang_definition": {
+    "text": "For an $m\\times n$ matrix $A$ ($m$ rows, $n$ columns):\n\n### Inputs\n\n- **Row space**: lives in $\\mathbb{R}^n$, one dimension per column. If $A$ has 5 features, we need 5 weights to process the data. It defines the inputs our model can accept.\n- **Null space**: all solutions of $Ax = 0$. If features like \"Loud\" and \"Dancey\" tell us the same thing, this space highlights the duplicates so we can remove them. Like having two speedometers in one car.\n\n### Outputs\n\n- **Column space**: lives in $\\mathbb{R}^m$, one dimension per row. Think of the columns as primary colors (red, blue, green): together they form a palette of every color we can paint. If a target color isn't in the palette, we can't match it.\n- **Left null space**: all solutions of $A^Ty = 0$. It identifies rows (songs) that are just combinations of other rows: redundant observations adding zero new information.",
+    "target_frame": "four-subspaces-strang"
+  },
+  "analogy": {
+    "text": "**Once you are ready to get into the zone…**\n\n- **Row space** = vegetables that go into the pot\n- **Null space** = scraps (roots) that go to the dumpster\n- **Column space** = possible recipes based on your ingredients\n- **Left null space** = recipes you can't make because they're outside your ingredient list (or skill)",
+    "target_frame": "four-subspaces-analogy"
+  },
+  "application": {
+    "text": "In $Ax = b$ for Spotify → Yelp:\n\n- The **row space** tells us which combinations of audio features the model can actually use.\n- The **null space** flags redundant features, safe to drop.\n- The **column space** is every Yelp prediction our features can produce. If the target $b$ isn't in it, we project onto it (see Determinant & Inverse).\n- The **left null space** flags duplicate songs that add no information.",
+    "target_frame": "four-subspaces-application"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "determinant-inverse",
+  "title": "Determinant & Inverse",
+  "strang_definition": {
+    "text": "### Determinant\n\nThe **determinant** measures how much a matrix stretches or shrinks space. Think of it as the outcome of our transformation.\n\nIf the determinant is $0$, the matrix squished space flat because some columns are dependent.\n\n### Inverse\n\nIn normal math, to isolate a variable we just divide. But in matrix algebra, division does not exist: we cannot \"divide\" by a matrix to move it to the other side of the equals sign.\n\nInstead, we multiply by the matrix's **inverse**, $A^{-1}$, which cancels it out into the identity matrix:\n\n$$Ax = b \\;\\Rightarrow\\; A^{-1}Ax = A^{-1}b \\;\\Rightarrow\\; x = A^{-1}b$$\n\nThe inverse only exists for a square matrix whose determinant is not zero.",
+    "target_frame": "determinant-inverse-strang"
+  },
+  "analogy": {
+    "text": "**You kinda regret rushing…**\n\nUse the determinant to figure out if you can undo the mess.\n\n- **Determinant = 0**: good luck. The flavors are squished together and can't be separated.\n- **Determinant ≠ 0**: we have an inverse and can **reverse engineer** the recipe.",
+    "target_frame": "determinant-inverse-analogy"
+  },
+  "application": {
+    "text": "The inverse is the foundation of **least squares regression**. When our model needs weights ($x$) to bridge the gap between Spotify features and Yelp targets, it relies on the inverse to find the answer.\n\n### Expectation vs. reality\n\n- **Expectation:** textbook math assumes $A$ is square and invertible, so we can calculate an exact answer.\n- **Reality:** real-world data is messy. Imagine a tall matrix with 10 rows (equations) but only 2 columns (unknowns). No matter which weights $x$ we use, we cannot perfectly hit the target $b$: it lives outside our column space.\n\n### The solve: projection\n\nSince we cannot reach $b$, we find the next closest thing: the **projection** $p$. Imagine dropping a line straight down from $b$ until it hits the column space at a perfect right angle.\n\nInstead of a perfect $x$, we use $\\hat{x}$ (x-hat), the closest possible approximation:\n\n$$A^TA\\hat{x} = A^Tb$$\n\nThis is the foundation of least squares regression, and later SVD and PCA.",
+    "target_frame": "determinant-inverse-application"
+  }
+}

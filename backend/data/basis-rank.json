@@ -1,0 +1,16 @@
+{
+  "id": "basis-rank",
+  "title": "Linear Independence, Basis & Rank",
+  "strang_definition": {
+    "text": "### Linear independence\n\nA feature is only **independent** if it brings new information.\nIf one vector walks North and another walks East, they are scaling in their own directions and exploring new ground.\n\nIf a feature is just a combination of other features, it is **dependent**. Geometrically, it collapses onto the same line.\n\n### Basis\n\nIf one knob moves us Up/Down and another Left/Right (independent), we can explore anywhere on the screen. But if both knobs just move us diagonally (dependent), we are stuck drawing a single line.\n\nA **basis** is the absolute minimum set of independent tools we need to reach every possible point in our space.\n\n### Rank\n\nThink of **rank** as the number of unique contributors on a project. If a dataset is $3\\times 3$, rank maxes out at 3.\n\nRank tells us how many columns are independent, defining our dimensions.\n\n- Independent columns → **Column Space** (the useful ingredients)\n- Redundant columns → **Null Space** (extra, wasted)\n\nFor a square matrix: if the determinant is zero, some columns are redundant and add no new value.",
+    "target_frame": "basis-rank-strang"
+  },
+  "analogy": {
+    "text": "**At the grocery store…** Shorten the grocery list.\n\nCane syrup, brown sugar and white sugar are all similar: they are **dependent**. Any one of them can be made from the others, so you only need to buy one.\n\nYour basis is the shortest grocery list that can still cook every dish.",
+    "target_frame": "basis-rank-analogy"
+  },
+  "application": {
+    "text": "Imagine we have 5 Spotify audio features: Danceability, Loudness, Energy, Speechiness and Acousticness.\n\nIf \"Loudness\" and \"Energy\" always move together, one of them is linearly dependent.\n\nIf we calculate the basis and find it only has 2 independent features, the other 3 are just redundant. We can drop them to **save compute without losing useful information**.",
+    "target_frame": "basis-rank-application"
+  }
+}

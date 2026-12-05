@@ -1,0 +1,16 @@
+{
+  "id": "transpose-symmetric",
+  "title": "Transpose & Symmetric Matrices",
+  "strang_definition": {
+    "text": "### Transpose\n\nTransposing a matrix swaps rows with columns, turning a $3\\times 2$ matrix into a $2\\times 3$ matrix.\n\n### Symmetric\n\nA matrix is **symmetric** when it equals its own transpose: $S = S^T$.\n\nSymmetric matrices are the foundation of efficient machine learning algorithms because they fix our *shape problem*: multiplying any matrix by its transpose, $A^TA$, always produces a square, symmetric matrix.\n\n*Note:* symmetric matrices also lead to \"positive definite\" matrices, crucial for optimization algorithms like gradient descent. That leans heavily into theory, so it is out of scope here.",
+    "target_frame": "transpose-symmetric-strang"
+  },
+  "analogy": {
+    "text": "**At home… you're in a rush.**\n\nYou can't put all the ingredients into the pot one by one.\n\nUsing the transpose tool, you mix everything into a nice **square shape**: every ingredient compared against every other ingredient.",
+    "target_frame": "transpose-symmetric-analogy"
+  },
+  "application": {
+    "text": "A Spotify dataset likely has 1,000,000 songs but only a handful of columns (23 features). Multiplying by the transpose, $A^TA$, turns it into a symmetric $23\\times 23$ square.\n\n**Covariance matrix:** the square compares every feature against every other feature. This is how we measure correlation, e.g. whether \"Energy\" and \"Loudness\" move together.\n\n**Projections:** to find the line of best fit (the $\\hat{x}$ projection) the formula requires inverting a matrix, and we can only invert a square matrix. $A^TA$ creates that square shape, so we can solve the equation.",
+    "target_frame": "transpose-symmetric-application"
+  }
+}

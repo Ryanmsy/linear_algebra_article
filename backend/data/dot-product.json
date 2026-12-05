@@ -1,0 +1,16 @@
+{
+  "id": "dot-product",
+  "title": "Dot Product & Cosine Similarity",
+  "strang_definition": {
+    "text": "A **dot product** multiplies two vectors entry by entry and adds the results up:\n\n$$a \\cdot b = a_1 b_1 + a_2 b_2 + \\dots + a_n b_n$$\n\nIt also measures how much two vectors point the same way:\n\n$$a \\cdot b = \\|a\\|\\,\\|b\\|\\cos\\theta$$\n\nwhere $\\|a\\|$ is the magnitude (length) of the vector.\nIf $a \\cdot b = 0$ the vectors are **orthogonal** (perpendicular). In data science, orthogonality means independence: knowing feature A tells us nothing about feature B.\n\n### Measuring similarity\n\n- **Euclidean distance**: the straight-line distance between two points. Great when volume matters, like clustering customers by total dollars spent.\n- **Manhattan distance**: horizontal and vertical steps from A to B. Mainly used when sparsity matters (looking for a few key points).\n- **Cosine similarity**: the angle between two vectors, normalized to the range $-1$ to $1$.\n\n*Why cosine and not sine?* At 180° two vectors are perfectly negatively correlated. $\\cos 180° = -1$ flags that correctly; $\\sin 180° = 0$ would wrongly say there is no relationship.",
+    "target_frame": "dot-product-strang"
+  },
+  "analogy": {
+    "text": "**Curious how Cajun spice A and B taste differently?**\n\nCheck how they pair together based on flavor: the **angle** (do they lean the same way: smoky, peppery?) and the **magnitude** (how strong each one is).\n\nTwo spices pointing in the same flavor direction pair well, even if one is much stronger than the other.",
+    "target_frame": "dot-product-analogy"
+  },
+  "application": {
+    "text": "**Recommendations & NLP.** If Document A uses the word \"finance\" 100 times and Document B uses it 2 times, Euclidean distance thinks they are completely different. Cosine similarity looks at the *direction* and sees they both point the same way.\n\n**Comparing every pair at once.** Take a dataset of 100 restaurants (rows) × 5 attributes (columns):\n\n- **Feature relationships, $A^TA$**: a $(5\\times 100)$ matrix times a $(100\\times 5)$ matrix gives a tiny $5\\times 5$ matrix. It is the dot product of every column against every other column: the basis of the **covariance matrix**, PCA and linear regression.\n- **Observation relationships, $AA^T$**: a $(100\\times 5)$ times a $(5\\times 100)$ gives a huge $100\\times 100$ matrix. It is the dot product of every row against every other row, the **Gram matrix**: how closely Restaurant 1 matches Restaurant 99. It is the base of clustering and recommendation systems.\n\n**Trick:** with 20,000 songs and 20 audio features, $AA^T$ would be $20{,}000\\times 20{,}000$, while $A^TA$ is only $20\\times 20$. Choosing the right order gives the same insight with far less compute.\n\nWant to go deeper? [IBM: What is vector embedding?](https://www.ibm.com/think/topics/vector-embedding)",
+    "target_frame": "dot-product-application"
+  }
+}

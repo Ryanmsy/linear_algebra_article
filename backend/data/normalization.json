@@ -1,0 +1,16 @@
+{
+  "id": "normalization",
+  "title": "Unit Vectors & Normalization",
+  "strang_definition": {
+    "text": "A **unit vector** is a vector scaled so its length is exactly 1:\n\n$$\\hat{u} = \\frac{v}{\\|v\\|}$$\n\nIt keeps only the **direction** information: no scale, no size.\n\n**Normalizing** features puts them on the same scale so no feature dominates just because of its units.",
+    "target_frame": "normalization-strang"
+  },
+  "analogy": {
+    "text": "**Mixing all the ingredients into the pot…**\n\nWe've got precut carrots and a whole potato. Different sizes won't cook evenly… and we don't want our date to choke.\n\nWe have to **cut (normalize)** them into the same size.",
+    "target_frame": "normalization-analogy"
+  },
+  "application": {
+    "text": "Which is more important: **Danceability** (scored 1–100) or **Loudness** (1–10 dB)?\n\nIf we try to find the direction of greatest variance on the raw data, the math leans toward the 100-point spread, decides it's the most important direction, and concludes Loudness carries no weight just because its numbers are small.\n\nNormalizing both to $0$–$1$ gives a **fair comparison**.\n\n- **StandardScaler**: mean 0, standard deviation 1 (unbounded). Good for variance-based models like PCA.\n- **MinMaxScaler**: bounded 0–1. Good when distance matters, like clustering.",
+    "target_frame": "normalization-application"
+  }
+}

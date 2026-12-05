@@ -1,0 +1,16 @@
+{
+  "id": "pca",
+  "title": "Principal Component Analysis (PCA)",
+  "strang_definition": {
+    "text": "PCA is the statistical application of SVD. Where SVD breaks data into 3 components, PCA filters down to the most important concepts with the fewest features possible.\n\n**How?**\n\n1. **Center the data:** subtract each feature's average (e.g. \"Danceability\") from every song, so the data is centered at zero and we measure true variance.\n2. **Covariance matrix ($A^TA$):** multiply the centered data by its transpose to see how every feature correlates with every other.\n3. **Principal components:** compute the eigenvectors of the covariance matrix. Sorted by eigenvalue, they are the principal components.",
+    "target_frame": "pca-strang"
+  },
+  "analogy": {
+    "text": "**The main flavors will impress your date.**\n\nWe let the broth **simmer**, removing the water: dimension reduction. What's left is concentrated flavor.\n\n…and you impressed your date.",
+    "target_frame": "pca-analogy"
+  },
+  "application": {
+    "text": "**Dimension reduction.** Start with 40,000 columns and PCA produces 40,000 components, sorted by importance.\nThe first might capture 60% of the total variance and the second 25%. By the first 10 components we might capture 95% of the true signal, so we can drop the remaining 39,990.\n\n**Business value:** Spotify hosts 100 million songs, each described by many features. We don't need to spend compute (or mental energy) on every dimension: PCA keeps the few components that carry most of the signal and cuts the rest, saving time and storage.",
+    "target_frame": "pca-application"
+  }
+}

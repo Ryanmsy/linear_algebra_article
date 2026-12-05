@@ -1,0 +1,50 @@
+:root {
+  --background: #fffdf8;
+  --foreground: #212529;
+  --accent: #e67700;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+
+.canvas-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  opacity: 0.6;
+}
+
+/* Long display equations scroll sideways instead of overflowing the column. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}

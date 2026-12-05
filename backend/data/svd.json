@@ -1,0 +1,16 @@
+{
+  "id": "svd",
+  "title": "Singular Value Decomposition (SVD)",
+  "strang_definition": {
+    "text": "SVD breaks *any* matrix down into its most important information using 3 components:\n\n$$A = U\\Sigma V^T$$\n\n- **$U$ (orthogonal, the rows):** eigenvectors of $AA^T$. It maps every row (all 1,000,000 songs) to discovered hidden concepts.\n- **$\\Sigma$ (diagonal, the strengths):** the singular values, sorted in descending order. They give the strength of each hidden concept, not of the original columns.\n- **$V^T$ (orthogonal, the columns):** eigenvectors of $A^TA$. It maps the original columns (audio features) to the same hidden concepts found in $U$.\n\nOther transforms like the FFT use a predefined basis; SVD is *tailored* to your specific data.",
+    "target_frame": "svd-strang"
+  },
+  "analogy": {
+    "text": "**Luckily, you have a Ratatouille tastebud.**\n\nYou can break the dish down into **3 distinct flavors**: who's eating it ($U$), how strong each flavor is ($\\Sigma$), and which ingredients create each flavor ($V^T$).",
+    "target_frame": "svd-analogy"
+  },
+  "application": {
+    "text": "Take 1,000,000 songs × 5 audio features. SVD shows the breakdown of what hidden concepts the dataset holds, in 3 pieces:\n\n- $\\Sigma$ might hold singular values like $10, 7, 2, 0.5, 0.002$: the first two concepts carry almost everything; the last is noise.\n- $V^T$ shows how the 5 columns mix together to create each hidden concept. For example, the strongest concept could be\n\n$$5\\,\\text{danceability} + 3\\,\\text{speech} + 0\\,\\text{audio}$$\n\nwhich tells us danceability has the strongest impact on our songs.\n\nSVD is also behind image compression: keeping just the first few singular vectors rebuilds the image with minimal loss.",
+    "target_frame": "svd-application"
+  }
+}
